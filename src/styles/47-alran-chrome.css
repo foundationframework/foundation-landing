@@ -1,0 +1,170 @@
+/* alran chrome: the header of alran.ai (variant A "Refined capsule", the jury's recommendation).
+   Port target of docs/handoff/header/variant-A. Every rule is scoped to the alran brand and lives in the
+   brand layer, so ottili.one keeps its own header. The decisions are written down in LAUNCH.md. */
+@layer brand {
+  /* ---------- Family Bar: a quiet 30 px strip that belongs to the page ---------- */
+  :root[data-brand="alran"] .fam { background: var(--canvas); border-bottom: 0; color: var(--text-muted); }
+  :root[data-brand="alran"] .fam-in { height: 30px; font-size: .75rem; letter-spacing: .01em; }
+  :root[data-brand="alran"] .fam-links { gap: 2px; margin-left: -8px; }
+  :root[data-brand="alran"] .fam a, :root[data-brand="alran"] .fam button.fm { position: relative; padding-inline: 8px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .fam a::after, :root[data-brand="alran"] .fam button.fm::after { content: ''; position: absolute; inset: -7px -2px; }
+  :root[data-brand="alran"] .fam a:hover, :root[data-brand="alran"] .fam button.fm:hover { color: var(--text-primary); text-decoration: none; }
+  :root[data-brand="alran"] .fam a[aria-current="true"] { color: var(--text-secondary); font-weight: 500; }
+  :root[data-brand="alran"] .fam::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 28px; pointer-events: none; background: linear-gradient(180deg, var(--canvas), transparent); }
+  :root[data-brand="alran"] .top:has(.hz[data-under="light"]) .fam::after { display: none; }
+  :root[data-brand="alran"] .locsug { background: var(--canvas); border-bottom: 0; font-size: .8125rem; }
+  :root[data-brand="alran"] .locsug-in { min-height: 36px; padding-block: 0; }
+  :root[data-brand="alran"] .fam-menu { border-top: 0; padding-block: 0 8px; }
+
+  /* ---------- pill: geometry ---------- */
+  :root[data-brand="alran"] .hz[data-form="pill"] { --pill-h: 56px; --pw: 680px; --shrink: 0px; --hl: color-mix(in srgb, var(--text-primary) 10%, transparent); --ol-glass-alpha: 62%; --hdr-px: 10px; }
+  :root[data-brand="alran"] .hz[data-form="pill"][data-scrolled="true"] { --pill-h: 52px; --shrink: 40px; --ol-glass-alpha: 80%; }
+  @media (min-width: 768px) and (max-width: 1023.98px) { :root[data-brand="alran"] .hz[data-form="pill"] { --pw: 480px; } :root[data-brand="alran"] .hz[data-form="pill"][data-scrolled="true"] { --shrink: 24px; } }
+  @media (min-width: 768px) {
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr { height: var(--pill-h); width: min(calc(var(--pw) - var(--shrink)), calc(100% - 2 * var(--gutter))); border: 0; border-radius: 9999px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 9%, transparent), color-mix(in srgb, var(--text-primary) 1%, transparent) 70%), var(--hdr-bg);
+      box-shadow: inset 0 -14px 22px -16px color-mix(in srgb, var(--accent-line) 38%, transparent), 0 20px 38px -20px color-mix(in srgb, var(--canvas) 90%, transparent), 0 2px 8px -2px color-mix(in srgb, var(--canvas) 55%, transparent);
+      transition: width .32s var(--ease-out), height .32s var(--ease-out), box-shadow .3s var(--ease), background-color .3s var(--ease); }
+    :root[data-brand="alran"] .hz[data-form="pill"][data-under="light"] .hdr { box-shadow: inset 0 -14px 22px -16px color-mix(in srgb, var(--accent-line) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--canvas) 55%, transparent), 0 22px 40px -16px color-mix(in srgb, var(--canvas) 62%, transparent), 0 6px 14px -6px color-mix(in srgb, var(--canvas) 45%, transparent); }
+    /* luminous 1px hairline: a gradient ring, plus a light seam on top that fades out at the sides */
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 40%, transparent), color-mix(in srgb, var(--text-primary) 9%, transparent) 42%, color-mix(in srgb, var(--text-primary) 16%, transparent));
+      -webkit-mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr::after { content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-primary) 78%, transparent) 50%, transparent); }
+    :root[data-brand="alran"] .hz[data-form="pill"][data-under="light"] .hdr::after { opacity: .55; }
+    :root[data-brand="alran"] .mega, :root[data-brand="alran"] .hz[data-form="pill"] .mega { top: calc(var(--ol-pill-top, 12px) + var(--pill-h) + 10px); }
+  }
+  @media (min-width: 1024px) {
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-2); padding-inline: 14px 8px; }
+    :root[data-brand="alran"] .hz[data-form="pill"] .logo { justify-self: start; }
+    :root[data-brand="alran"] .hz[data-form="pill"] .util { justify-self: end; }
+    :root[data-brand="alran"] .hz[data-form="pill"] .nav { justify-content: center; }
+  }
+  @media (min-width: 768px) and (max-width: 1023.98px) { :root[data-brand="alran"] .hz[data-form="pill"] .hdr-in { padding-inline: 14px 8px; } }
+  @media (max-width: 1023.98px) { :root[data-brand="alran"] .hz .hdr-in .util { margin-left: auto; } }
+  /* one blur layer in view: the pill gives up its blur while the palette (also glass) is open */
+  :root[data-brand="alran"]:has(dialog.pal[open]) .hz .hdr { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* ---------- logo, nav items, sliding highlight ---------- */
+  :root[data-brand="alran"] .logo svg.mark { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent-line) 45%, transparent)); }
+  :root[data-brand="alran"] .hz .nav-list { gap: 2px; }
+  :root[data-brand="alran"] .hz .ni { isolation: isolate; padding: 0 14px; border-radius: 9999px; font-weight: 500; color: color-mix(in srgb, var(--text-primary) 74%, var(--text-secondary)); }
+  :root[data-brand="alran"] .hz .ni::before { content: ''; position: absolute; inset: 2px 0; z-index: -1; border-radius: inherit; background: var(--hl, color-mix(in srgb, var(--text-primary) 10%, transparent)); opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .ni:hover, :root[data-brand="alran"] .hz .ni[aria-expanded="true"], :root[data-brand="alran"] .hz .ni[aria-current="page"] { color: var(--text-primary); }
+  :root[data-brand="alran"] .hz .ni:hover .lbl { text-decoration: none; }
+  :root[data-brand="alran"] .hz .ni[aria-current="page"] { font-weight: 600; }
+  :root[data-brand="alran"] .hz .ni[aria-current="page"]::after { content: none; }
+  :root[data-brand="alran"] .hz .nav-list:not([data-hl]) .ni:hover::before, :root[data-brand="alran"] .hz .nav-list:not([data-hl]) .ni[aria-expanded="true"]::before, :root[data-brand="alran"] .hz .nav-list:not([data-hl]) .ni[aria-current="page"]::before { opacity: 1; }
+  :root[data-brand="alran"] .hz .ni svg.chev { width: 13px; height: 13px; opacity: .75; }
+  :root[data-brand="alran"] .hz .nav-hl { position: absolute; left: 0; top: 50%; height: 40px; margin-top: -20px; width: var(--w, 0px); transform: translateX(var(--x, 0px)); border-radius: 9999px; pointer-events: none; opacity: 0;
+    background: var(--hl); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 8%, transparent); transition: transform .3s var(--ease-out), width .3s var(--ease-out), opacity var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .nav-hl[data-on] { opacity: 1; }
+
+  /* ---------- utilities: search, CTA, menu button ---------- */
+  :root[data-brand="alran"] .hz .util { gap: 6px; }
+  :root[data-brand="alran"] .hz .srch { position: relative; width: 44px; height: 44px; padding: 0; justify-content: center; border: 2px solid transparent; background: color-mix(in srgb, var(--text-primary) 7%, transparent); background-clip: padding-box; border-radius: 9999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 14%, transparent); color: color-mix(in srgb, var(--text-primary) 80%, var(--text-secondary)); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .srch:hover { background: color-mix(in srgb, var(--text-primary) 13%, transparent); background-clip: padding-box; color: var(--text-primary); }
+  :root[data-brand="alran"] .hz .srch svg { width: 18px; height: 18px; }
+  :root[data-brand="alran"] .hz[data-form="pill"] .hdr-cta, :root[data-brand="alran"] .hz .util .hdr-cta { --bh: 44px; height: 44px; margin-left: 4px; padding: 0 18px; border: 2px solid transparent; background-clip: padding-box; border-radius: 9999px; font-size: .9375rem; box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 6px 18px -6px color-mix(in srgb, var(--accent-line) 65%, transparent); }
+  :root[data-brand="alran"] .hz .util .hdr-cta:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 10px 24px -6px color-mix(in srgb, var(--accent-line) 80%, transparent); }
+  :root[data-brand="alran"] .hz .menu-btn { height: 44px; gap: 8px; padding: 0 14px 0 12px; border: 2px solid transparent; background: color-mix(in srgb, var(--text-primary) 8%, transparent); background-clip: padding-box; border-radius: 9999px; box-shadow: inset 0 0 0 1px var(--border-strong); font-size: .9375rem; color: var(--text-primary); transition: background-color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .menu-btn:hover { background: color-mix(in srgb, var(--text-primary) 14%, transparent); background-clip: padding-box; }
+  :root[data-brand="alran"] .hz .menu-btn svg { width: 18px; height: 18px; }
+  /* focus rings follow the capsule shapes (the global ring resets the radius to 2px) */
+  :root[data-brand="alran"] .hz .ni:focus-visible, :root[data-brand="alran"] .hz .srch:focus-visible, :root[data-brand="alran"] .hz .hdr-cta:focus-visible, :root[data-brand="alran"] .hz .menu-btn:focus-visible { border-radius: 9999px; outline-offset: 0; }
+  :root[data-brand="alran"] .hz .logo:focus-visible { border-radius: 12px; outline-offset: 4px; }
+
+  /* ---------- Products mega menu ---------- */
+  :root[data-brand="alran"] .hz .mega-p { width: min(860px, calc(100% - 2 * var(--gutter))); grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 10px; padding: 10px; border: 0; border-radius: 24px;
+    background: radial-gradient(60% 50% at 0% 0%, color-mix(in srgb, var(--accent-line) 9%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 4%, transparent), transparent 45%), var(--overlay);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 14%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-primary) 11%, transparent), 0 34px 60px -24px color-mix(in srgb, var(--canvas) 95%, transparent), 0 8px 20px -8px color-mix(in srgb, var(--canvas) 60%, transparent); }
+  :root[data-brand="alran"] .hz[data-under="light"] .mega-p { background: radial-gradient(60% 50% at 0% 0%, color-mix(in srgb, var(--accent-line) 9%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 4%, transparent), transparent 45%), var(--overlay); }
+  :root[data-brand="alran"] .hz .mega-l { gap: 2px; align-content: center; }
+  :root[data-brand="alran"] .hz .me { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 16px; transition: background-color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .me:hover { background: color-mix(in srgb, var(--text-primary) 7%, transparent); }
+  :root[data-brand="alran"] .hz .me .nm { font-size: .9375rem; letter-spacing: -.005em; }
+  :root[data-brand="alran"] .hz .me .ds { font-size: .8125rem; line-height: 1.4; margin-top: 1px; }
+  :root[data-brand="alran"] .hz .me .mk, :root[data-brand="alran"] #sheet .acc-p .mk { width: 40px; height: 40px; margin: 0; border-radius: 12px; display: inline-grid; place-items: center; color: var(--accent-text); font: 700 1rem/1 var(--font-text);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent-line) 30%, transparent), color-mix(in srgb, var(--accent-line) 7%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-line) 34%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 16%, transparent); transition: box-shadow var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .me .mk:empty::before, :root[data-brand="alran"] #sheet .acc-p .mk:empty::before { content: 'a'; }
+  :root[data-brand="alran"] .hz .me .mk svg, :root[data-brand="alran"] #sheet .acc-p .mk svg { width: 20px; height: 20px; }
+  :root[data-brand="alran"] .hz .me:hover .mk { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-line) 60%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 22%, transparent), 0 0 18px -4px color-mix(in srgb, var(--accent-line) 55%, transparent); }
+  :root[data-brand="alran"] .hz .mf { position: relative; overflow: hidden; grid-template-rows: 1fr; align-content: stretch; gap: 6px; padding: 16px; border-radius: 16px; border: 0;
+    background: radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent-line) 24%, transparent), transparent 62%), var(--sunken);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-line) 24%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-primary) 8%, transparent); }
+  :root[data-brand="alran"] .hz .mf::before { content: ''; grid-row: 1; min-height: 84px; margin-bottom: 8px; border-radius: 12px;
+    background:
+      linear-gradient(0deg, color-mix(in srgb, var(--accent-line) 70%, transparent), color-mix(in srgb, var(--accent-line) 22%, transparent)) 96% 100% / 17% 90% no-repeat,
+      linear-gradient(0deg, color-mix(in srgb, var(--accent-line) 55%, transparent), color-mix(in srgb, var(--accent-line) 16%, transparent)) 66% 100% / 17% 66% no-repeat,
+      linear-gradient(0deg, color-mix(in srgb, var(--accent-line) 40%, transparent), color-mix(in srgb, var(--accent-line) 10%, transparent)) 34% 100% / 17% 44% no-repeat,
+      linear-gradient(0deg, color-mix(in srgb, var(--accent-line) 28%, transparent), color-mix(in srgb, var(--accent-line) 6%, transparent)) 4% 100% / 17% 26% no-repeat,
+      radial-gradient(color-mix(in srgb, var(--text-primary) 16%, transparent) 1px, transparent 1.6px) 0 0 / 12px 12px; }
+  :root[data-brand="alran"] .hz .mf .t-eb { margin: 0; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+  :root[data-brand="alran"] .hz .mf .tt { font-size: 1.0625rem; letter-spacing: -.01em; }
+  :root[data-brand="alran"] .hz .mf p { font-size: .8125rem; line-height: 1.45; }
+  :root[data-brand="alran"] .hz .mf .arrow { margin-top: 4px; }
+
+  /* ---------- More popover ---------- */
+  :root[data-brand="alran"] .hz .pop { top: calc(100% + 14px); padding: 8px; min-width: 232px; border: 0; border-radius: 20px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 4%, transparent), transparent 50%), var(--overlay);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 14%, transparent), 0 0 0 1px color-mix(in srgb, var(--text-primary) 11%, transparent), 0 28px 50px -20px color-mix(in srgb, var(--canvas) 95%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--canvas) 60%, transparent); }
+  :root[data-brand="alran"] .hz .pop.left { left: -12px; }
+  :root[data-brand="alran"] .hz .pop.left:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  :root[data-brand="alran"] .hz .pop a { grid-column: 1 / -1; min-height: 42px; padding: 0 12px; border-radius: 12px; color: var(--text-secondary); transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] .hz .pop a:hover { background: color-mix(in srgb, var(--text-primary) 8%, transparent); color: var(--text-primary); }
+  :root[data-brand="alran"] .hz .pop a[aria-current="page"], :root[data-brand="alran"] .hz .pop a[aria-current="true"] { color: var(--text-primary); }
+  :root[data-brand="alran"] .hz .pop .ph { grid-column: 1 / -1; margin: 6px 4px 2px; padding: 12px 8px 4px; border-top: 1px solid color-mix(in srgb, var(--text-primary) 10%, transparent); }
+  :root[data-brand="alran"] .hz .pop a[data-lang] { grid-column: auto; justify-content: center; gap: 8px; }
+  :root[data-brand="alran"] .hz .pop a[data-lang][aria-current="true"] { background: color-mix(in srgb, var(--text-primary) 11%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-line) 45%, transparent); }
+
+  /* ---------- mobile bar (below md): a deliberate glass bar with a pill-language edge ---------- */
+  @media (max-width: 767.98px) {
+    :root[data-brand="alran"] .hz[data-form="pill"] { --ol-glass-alpha: 74%; }
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr { border: 0; overflow: visible;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--text-primary) 6%, transparent), transparent 80%), color-mix(in srgb, var(--k-ink) 90%, transparent);
+      box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--canvas) 90%, transparent); }
+    :root[data-brand="alran"] .hz[data-form="pill"] .hdr::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-primary) 26%, transparent) 30%, color-mix(in srgb, var(--text-primary) 26%, transparent) 70%, transparent); }
+    :root[data-brand="alran"] .hz[data-form="pill"][data-scrolled="true"] .hdr { box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--canvas) 100%, transparent); }
+    :root[data-brand="alran"] .hz .hdr-in { gap: var(--space-2); }
+    :root[data-brand="alran"] .hz .hdr-in { padding-inline: var(--gutter) 10px; }
+  }
+
+  /* ---------- mobile sheet ---------- */
+  :root[data-brand="alran"] dialog.sheet { background: radial-gradient(90% 36% at 50% 0%, color-mix(in srgb, var(--accent-line) 15%, transparent), transparent 72%), var(--canvas); }
+  :root[data-brand="alran"] .sheet-h { position: relative; height: 64px; padding-inline: 20px 12px; border-bottom: 0; }
+  :root[data-brand="alran"] .sheet-h::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 22%, transparent), transparent); }
+  :root[data-brand="alran"] .sheet-h .ib { border: 2px solid transparent; background: color-mix(in srgb, var(--text-primary) 8%, transparent); background-clip: padding-box; border-radius: 9999px; box-shadow: inset 0 0 0 1px var(--border-strong); }
+  :root[data-brand="alran"] .sheet-h .ib:focus-visible { border-radius: 9999px; outline-offset: 0; }
+  :root[data-brand="alran"] .sheet-b { padding: 8px 20px 20px; }
+  :root[data-brand="alran"] #sheet .acc { border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent); }
+  :root[data-brand="alran"] #sheet .acc > button, :root[data-brand="alran"] #sheet .acc > a.row1 { min-height: 58px; padding-block: 8px; font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; transition: color var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] #sheet .acc > button svg { width: 20px; height: 20px; color: var(--text-secondary); }
+  :root[data-brand="alran"] #sheet .acc > a.row1::after { content: ''; width: 8px; height: 8px; margin-right: 6px; border: solid var(--text-muted); border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
+  :root[data-brand="alran"] #sheet .acc > a.row1[aria-current="page"]::after { border-color: var(--accent-text); }
+  :root[data-brand="alran"] #sheet .acc[data-tier="2"] > a.row1 { min-height: 50px; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); }
+  :root[data-brand="alran"] #sheet .acc:has(+ .acc[data-tier="2"]) { border-bottom: 0; }
+  :root[data-brand="alran"] #sheet .acc:not([data-tier="2"]) + .acc[data-tier="2"] { margin-top: 18px; border-top: 1px solid color-mix(in srgb, var(--text-primary) 9%, transparent); }
+  :root[data-brand="alran"] #sheet .acc-p { gap: 4px; padding: 2px 0 14px; }
+  :root[data-brand="alran"] #sheet .acc-p a { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; min-height: 60px; padding: 10px; border-radius: 16px; font-weight: 600; font-size: 1rem; background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+  :root[data-brand="alran"] #sheet .acc-p .ds { margin-top: 2px; font-size: .8125rem; line-height: 1.4; }
+  :root[data-brand="alran"] #sheet .sheet-set { gap: 4px; padding: 22px 0 0; }
+  :root[data-brand="alran"] #sheet .sheet-set .lr > span:first-child { font-weight: 500; font-size: .9375rem; color: var(--text-secondary); }
+  :root[data-brand="alran"] #sheet .langs { gap: 0; padding: 2px; border-radius: 9999px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--border-default); }
+  :root[data-brand="alran"] #sheet .langs a { min-height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; font-weight: 500; font-size: .9375rem; color: var(--text-secondary); }
+  :root[data-brand="alran"] #sheet .langs a[aria-current="true"] { background: var(--text-primary); color: var(--canvas); font-weight: 600; }
+  :root[data-brand="alran"] #sheet .sheet-disp summary { justify-content: space-between; min-height: 48px; font-weight: 500; font-size: .9375rem; color: var(--text-secondary); list-style: none; cursor: pointer; }
+  :root[data-brand="alran"] #sheet .sheet-disp summary::-webkit-details-marker { display: none; }
+  :root[data-brand="alran"] #sheet .sheet-disp summary::after { content: ''; width: 8px; height: 8px; margin-right: 6px; border: solid var(--text-muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform var(--dur-fast) var(--ease); }
+  :root[data-brand="alran"] #sheet .sheet-disp[open] summary::after { transform: rotate(-135deg); }
+  :root[data-brand="alran"] #sheet .sheet-f { gap: 10px; padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 0; position: relative;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-line) 7%, var(--canvas)) 40%); }
+  :root[data-brand="alran"] #sheet .sheet-f::before { content: ''; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-line) 55%, transparent), transparent); }
+  :root[data-brand="alran"] #sheet .sheet-f .btn-primary { --bh: 56px; border-radius: 9999px; font-size: 1.0625rem; box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 10px 28px -8px color-mix(in srgb, var(--accent-line) 70%, transparent); }
+  :root[data-brand="alran"] #sheet .sheet-f .btn-secondary { --bh: 48px; border-radius: 9999px; border-color: transparent; background: color-mix(in srgb, var(--text-primary) 7%, transparent); font-size: 1rem; }
+
+  /* ---------- reduced motion, solid fallbacks ---------- */
+  @media (prefers-reduced-motion: reduce) { :root[data-brand="alran"] .hz .nav-hl, :root[data-brand="alran"] .hz .hdr, :root[data-brand="alran"] .hz .ni::before { transition: none; } }
+  :root[data-motion="reduce"][data-brand="alran"] .hz .nav-hl, :root[data-motion="reduce"][data-brand="alran"] .hz .hdr { transition: none; }
+  @media (forced-colors: active) { :root[data-brand="alran"] .hz .nav-hl { background: Highlight; opacity: .25; } }
+}

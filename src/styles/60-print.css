@@ -1,0 +1,23 @@
+/* print: legal and pricing pages print clean on A4 (G18); no patterns, no motion, no chrome */
+@layer overrides {
+  @media print {
+    @page { size: A4; margin: 18mm 16mm; }
+    html { font-size: 11pt; }
+    body { background: white; color: black; }
+    .top, .fam, .ann, .hz, .skip, #site-footer .ft-ctl, #sheet, #pal, .pal-scrim, .void, .void-lite, .guides, .panel-light, .dust-fx, .v-defs, .actions, .band-final, .menu-btn, .pop, .copy { display: none !important; }
+    .sec { background: white !important; color: black !important; padding-block: 10mm !important; }
+    .wrap { max-width: none; padding-inline: 0; }
+    a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: .85em; word-break: break-all; }
+    .prose-body a[href^="/"]::after, .nav a::after, .ft a::after, .crumbs a::after { content: ''; }
+    .tbl-w { overflow: visible; border: 0; }
+    .tbl { min-width: 0; }
+    h1, h2, h3 { break-after: avoid; }
+    p, li, tr { break-inside: avoid; }
+    .plans { grid-template-columns: repeat(2, 1fr); }
+    .plan { break-inside: avoid; border: 1px solid black; background: white; }
+    .mcta, .locsug, .fx-floats, .hero-fx::before, body::before, .sec::before, .sec::after, .btn::after { display: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+    .rev, .hero-fx.rev { opacity: 1 !important; translate: none !important; scale: none !important; transform: none !important; }
+    .hl, .hl .tt2, .sec-h :is(h1, h2), .proofstrip .t-met, .plan .pr .big, .band-in h2 { background: none !important; -webkit-text-fill-color: currentColor !important; color: black !important; }
+  }
+}

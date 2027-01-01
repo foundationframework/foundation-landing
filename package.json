@@ -1,0 +1,152 @@
+{
+  "name": "@ottili/foundation-landing",
+  "version": "3.0.0-alpha.1",
+  "description": "Ottili Foundation Framework website design language: tokens, brand profiles (Ottili ONE, alran), blocks, chrome, page templates, SEO and commerce helpers. Framework-free, edge-compatible (Cloudflare Workers), zero runtime dependencies.",
+  "private": false,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "Ottili <support@ottili.one>",
+  "homepage": "https://ottili.one",
+  "keywords": [
+    "ottili",
+    "foundation",
+    "landing",
+    "design-system",
+    "design-tokens",
+    "cloudflare-workers",
+    "static-site"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./brands/ottili.css": "./dist/brands/ottili.css",
+    "./brands/alran.css": "./dist/brands/alran.css",
+    "./tokens": {
+      "types": "./dist/tokens/index.d.ts",
+      "import": "./dist/tokens/index.js",
+      "default": "./dist/tokens/index.js"
+    },
+    "./tokens.json": "./dist/tokens/tokens.json",
+    "./brand-profiles": {
+      "types": "./dist/brands/index.d.ts",
+      "import": "./dist/brands/index.js",
+      "default": "./dist/brands/index.js"
+    },
+    "./render": {
+      "types": "./dist/render/index.d.ts",
+      "import": "./dist/render/index.js",
+      "default": "./dist/render/index.js"
+    },
+    "./blocks": {
+      "types": "./dist/blocks/index.d.ts",
+      "import": "./dist/blocks/index.js",
+      "default": "./dist/blocks/index.js"
+    },
+    "./chrome": {
+      "types": "./dist/chrome/index.d.ts",
+      "import": "./dist/chrome/index.js",
+      "default": "./dist/chrome/index.js"
+    },
+    "./templates": {
+      "types": "./dist/templates/index.d.ts",
+      "import": "./dist/templates/index.js",
+      "default": "./dist/templates/index.js"
+    },
+    "./product-frame": {
+      "types": "./dist/product-frame/index.d.ts",
+      "import": "./dist/product-frame/index.js",
+      "default": "./dist/product-frame/index.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns/index.d.ts",
+      "import": "./dist/patterns/index.js",
+      "default": "./dist/patterns/index.js"
+    },
+    "./forms": {
+      "types": "./dist/forms/index.d.ts",
+      "import": "./dist/forms/index.js",
+      "default": "./dist/forms/index.js"
+    },
+    "./commerce": {
+      "types": "./dist/commerce/index.d.ts",
+      "import": "./dist/commerce/index.js",
+      "default": "./dist/commerce/index.js"
+    },
+    "./seo": {
+      "types": "./dist/seo/index.d.ts",
+      "import": "./dist/seo/index.js",
+      "default": "./dist/seo/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "import": "./dist/i18n/index.js",
+      "default": "./dist/i18n/index.js"
+    },
+    "./content": {
+      "types": "./dist/content/index.d.ts",
+      "import": "./dist/content/index.js",
+      "default": "./dist/content/index.js"
+    },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "import": "./dist/data/index.js",
+      "default": "./dist/data/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js",
+      "default": "./dist/testing/index.js"
+    },
+    "./client/display-bootstrap": {
+      "types": "./dist/client/display-bootstrap.d.ts",
+      "import": "./dist/client/display-bootstrap.js",
+      "default": "./dist/client/display-bootstrap.js"
+    },
+    "./client/chrome.js": "./dist/client/chrome.js",
+    "./client/search.js": "./dist/client/search.js",
+    "./client/forms.js": "./dist/client/forms.js",
+    "./client/frames.js": "./dist/client/frames.js",
+    "./client/reveal.js": "./dist/client/reveal.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "ottili": {
+    "version_group": "3.0.0-alpha.1",
+    "runtime": [
+      "B",
+      "N",
+      "S",
+      "-"
+    ]
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foundationframework/foundation-landing.git"
+  }
+}
