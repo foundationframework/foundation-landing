@@ -15,7 +15,7 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 
 // 1. TypeScript
-const tsc = resolve(root, '../../node_modules/.bin/tsc');
+const tsc = resolve(root, 'node_modules/.bin/tsc');
 execFileSync(tsc, ['-p', join(root, 'tsconfig.json')], { stdio: 'inherit', cwd: root });
 
 // 2. CSS
