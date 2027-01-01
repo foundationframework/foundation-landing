@@ -1,10 +1,10 @@
 {
   "name": "@ottili/foundation-landing",
-  "version": "3.0.0-alpha.1",
+  "version": "3.0.0-alpha.2",
   "description": "Ottili Foundation Framework website design language: tokens, brand profiles (Ottili ONE, alran), blocks, chrome, page templates, SEO and commerce helpers. Framework-free, edge-compatible (Cloudflare Workers), zero runtime dependencies.",
   "private": false,
   "type": "module",
-  "license": "SEE LICENSE IN LICENSE.md",
+  "license": "Apache-2.0",
   "author": "Ottili <support@ottili.one>",
   "homepage": "https://ottili.one",
   "keywords": [
